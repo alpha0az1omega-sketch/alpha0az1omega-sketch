@@ -5,9 +5,7 @@
 
 **« AI proposes. Math verifies. »**
 
-<a href="https://www.alpha0az1omega.com"><img src="https://shields.io" alt="Website"></a>
-<a href="https://x.com"><img src="https://shields.io" alt="X"></a>
-<a href="https://gnu.org"><img src="https://shields.io" alt="License"></a>
+**[🌐 Website — alpha0az1omega.com](https://alpha0az1omega.com)** &nbsp;•&nbsp; **[𝕏 — @ALPHA0AZ1OMEGA](https://x.com)** &nbsp;•&nbsp; **[⚖️ License — AGPLv3](https://gnu.org)**
 
 </div>
 
