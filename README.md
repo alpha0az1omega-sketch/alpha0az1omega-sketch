@@ -1,31 +1,76 @@
-# Zacharie SYLLA — `α → 0 → az → 1 → Ω`
+<div align="center">
 
-> **"AI proposes. Math verifies."**  
-> Independent Developer & Researcher focused on **Formal Verification (Lean 4)**, **Cryptographic Determinism**, and **Verifiable AI & DeFi Systems**.
+# `α → 0 → az → 1 → Ω`
+### **Zacharie SYLLA** — *Sovereign Systems & Formal Verification Research*
+
+**« AI proposes. Math verifies. »**
+
+[![Website](https://shields.io)](https://alpha0az1omega.com)
+[![X](https://shields.io)](https://x.com)
+[![License](https://shields.io)](https://gnu.org)
+
+</div>
 
 ---
 
-### 🔬 Core Research & Architecture
+### 📐 The Axiom (Executable Philosophy)
 
-* **Formal Proofs at Runtime:** Designing systems where smart contracts and AI outputs are constrained by machine-checked mathematical theorems (**Lean 4**, zero `sorry`, no heavy dependencies).
-* **Tamper-Evident Execution:** Enforcing cryptographic integrity across every pipeline using **SHA-256** hash-chains, **Rust** referees, **GPG** signatures, and **Bitcoin OpenTimestamps (`.ots`)**.
-* **Deterministic Systems:** Bridging neural generation with formal mathematical certainty.
+Probabilistic models hallucinate. Traditional audits miss edge cases. Every system built here operates under a single non-negotiable invariant: **no state transition is valid without a machine-checked proof.**
+
+```lean
+-- Core architectural invariant enforced across all repositories
+structure VerifiableExecution (α Ω : Type) where
+  proposal    : α → Ω
+  invariant   : Ω → Prop
+  proof       : ∀ (x : α), invariant (proposal x)
+  fingerprint : String -- SHA-256 + Bitcoin OpenTimestamps (.ots)
+
+theorem zero_trust_required {α Ω : Type} (sys : VerifiableExecution α Ω) (input : α) :
+    sys.invariant (sys.proposal input) :=
+  sys.proof input
+```
 
 ---
 
-### 🚀 Featured Prototypes
+### ⚙️ Deterministic Pipeline Architecture
 
-| Project | Domain | Stack | Verification Layer |
+```mermaid
+graph LR
+    A[Probabilistic Input / TX] -->|Python / Ollama / EVM| B(Candidate State)
+    B -->|Rust / Solidity| C{Runtime Gate}
+    D[Lean 4 Theorem] -->|Zero 'sorry' Proof| C
+    C -->|Valid| E[SHA-256 Ledger]
+    C -->|Violated| F[Immediate Revert]
+    E -->|GPG + Bitcoin .ots| G((Immutable Truth))
+    
+    style C fill:#111,stroke:#00ff88,stroke-width:2px,color:#fff
+    style G fill:#111,stroke:#00aaff,stroke-width:2px,color:#fff
+    style F fill:#220000,stroke:#ff4444,stroke-width:1px,color:#ffaaaa
+```
+
+---
+
+### 🧪 Active Research Prototypes
+
+| System | Paradigm | Architecture & Stack | Cryptographic Guarantee |
 | :--- | :--- | :--- | :--- |
-| **[ProofChain](https://github.com)** | Self-Verifying DeFi | `Solidity` `Python` `Lean 4` `Foundry` | Runtime invariant enforcement + `.ots` Bitcoin proofs |
-| **[AI-BLINDTEST](https://github.com)** | Verifiable LLM Arena | `Rust` `Python` `Lean 4` `Ollama` | SHA-256 ledger chain + Rust referee + structural proofs |
-| **[alpha0az1omega](https://github.com)** | Digital Organism | `Solidity` `Cryptography` | Sovereign identity & on-chain economic binding |
+| **[`proofchain`](https://github.com)** | **Self-Verifying DeFi** | `Lean 4` • `Solidity` • `Python` • `Foundry` | Blocks smart contract execution at runtime if mathematical invariants fail. |
+| **[`AI-BLINDTEST`](https://github.com)** | **Verifiable LLM Arena** | `Rust` • `Lean 4` • `Python` • `Ollama` | Tamper-evident local model evaluation with Rust referees & structural proofs. |
+| **[`alpha0az1omega`](https://github.com)** | **Verifiable Organism** | `Solidity` • `Cryptography` | Autonomous identity & on-chain economic binding under strict determinism. |
 
 ---
 
-### 🛡️ Cryptographic Identity & Links
+### 🔐 Cryptographic Attestation & Verification
 
-* **Web:** [alpha0az1omega.com](https://alpha0az1omega.com)
-* **X / Twitter:** [@ALPHA0AZ1OMEGA](https://x.com)
-* **GPG Fingerprint:** `27D7 D0E9 8A47 D4A2 7124 CC53 EEC3 D5AE 9D2E 2290`
-* **License Philosophy:** `AGPLv3` — Open verification, strict copyleft protection.
+All commits, manifests, and research artifacts across this account are deterministically signed and anchored in time.
+
+```text
+AUTHOR       : Zacharie SYLLA <alpha0az1omega@gmail.com>
+GPG KEY      : 27D7 D0E9 8A47 D4A2 7124 CC53 EEC3 D5AE 9D2E 2290
+ANCHORING    : SHA-256 Manifests + OpenTimestamps (Bitcoin Mainnet)
+COPYLEFT     : Strict AGPLv3 (Network use requires full source disclosure)
+```
+
+<div align="center">
+  <sub><i>"Don't trust the model. Don't trust the auditor. Verify the proof."</i></sub>
+</div>
