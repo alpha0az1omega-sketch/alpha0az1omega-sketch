@@ -1,13 +1,13 @@
 <div align="center">
 
-# `α → 0 → az → 1 → Ω`
+# `alpha0az1omega`
 ### **Zacharie SYLLA** — *Sovereign Systems & Formal Verification Research*
 
 **« AI proposes. Math verifies. »**
 
-[![Website](https://shields.io)](https://alpha0az1omega.com)
-[![X](https://shields.io)](https://x.com)
-[![License](https://shields.io)](https://gnu.org)
+<a href="https://www.alpha0az1omega.com"><img src="https://shields.io" alt="Website"></a>
+<a href="https://x.com"><img src="https://shields.io" alt="X"></a>
+<a href="https://gnu.org"><img src="https://shields.io" alt="License"></a>
 
 </div>
 
