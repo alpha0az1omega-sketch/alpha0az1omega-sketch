@@ -38,7 +38,12 @@ Limits: the Action runs on GitHub's infrastructure and its commits are signed by
 Each row is a command that the Action re-runs every day (see `claims.json`). "reproduced" means the command exited successfully, nothing more: it does not say the underlying work is correct. Results are chained in `CLAIMS.jsonl`; verify with `python3 scripts/verify_chain.py CLAIMS.jsonl`.
 
 <!--CLAIMS:START-->
-_Waiting for the first run._
+| Claim | Domain | Status | Source commit | Re-run |
+|---|---|---|---|---|
+| **ledger-chain** — The attestation ledger hash chain is unbroken. | integrity | reproduced | this repo `self` | `python3 scripts/verify_chain.py` |
+| **proofchain-no-sorry** — No `sorry` placeholder in proofchain's Lean sources (comments ignored). This does not show that the proofs compile. | mathematics | reproduced | [alpha0az1omega-sketch/proofchain](https://github.com/alpha0az1omega-sketch/proofchain) `e5d1ecc` | `python3 "$CLAIMS_HOME/scripts/check_no_sorry.py" lean_proofs` |
+
+Claims ledger: **1** entries · last change: `2026-12-05T01:46Z` · chain head: `e5f4818ec078a934`
 <!--CLAIMS:END-->
 
 ## Claims registry
