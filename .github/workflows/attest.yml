@@ -12,8 +12,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opentimestamps-client
       - run: python3 scripts/attest.py
       - run: python3 scripts/verify_chain.py
+      - name: Anchor chain head on Bitcoin (OpenTimestamps)
+        run: |
+          mkdir -p ots
+          HEAD=$(tail -n 1 ATTESTATIONS.jsonl | python3 -c "import sys,json;print(json.loads(sys.stdin.read())['hash'])")
+          F="ots/${HEAD:0:16}.txt"
+          if [ ! -f "$F.ots" ]; then
+            printf '%s\n' "$HEAD" > "$F"
+            ots stamp "$F" || echo "stamp failed, retry on next run"
+          fi
+          for p in ots/*.ots; do
+            [ -e "$p" ] && ots upgrade "$p" || true
+          done
+          rm -f ots/*.bak
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

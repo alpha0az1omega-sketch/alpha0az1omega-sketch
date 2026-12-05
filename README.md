@@ -38,6 +38,7 @@ Every claim comes with a way to prove it wrong.
 | Manifests are anchored on Bitcoin | `ots verify MANIFEST.json.ots` |
 | Manifest hashes match the files | `python3 scripts/verify_manifest.py` |
 | This ledger was not rewritten | `python3 scripts/verify_chain.py` |
+| Each ledger head is anchored on Bitcoin | `ots verify ots/<head>.txt.ots` (the `.txt` holds the head hash; see `ots/`) |
 | Generated Lean theorems compile without `sorry` | `grep -rn sorry lean_proofs/` in proofchain |
 
 ## Projects
