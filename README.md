@@ -23,12 +23,12 @@ flowchart LR
 This block is rewritten by a GitHub Action (`.github/workflows/attest.yml`). Each state change is appended to `ATTESTATIONS.jsonl`, a hash-chained ledger. Verify it yourself with `python3 scripts/verify_chain.py`.
 
 <!--ATTEST:START-->
-| Repo | HEAD | Signature (GitHub) | MANIFEST sha256 | OTS file | Release |
-|---|---|---|---|---|---|
-| [proofchain](https://github.com/alpha0az1omega-sketch/proofchain) | `e5d1ecc` | verified | `d59536823daa38c2` | present | v1.0.0 |
-| [AI-BLINDTEST](https://github.com/alpha0az1omega-sketch/AI-BLINDTEST) | `6b9349e` | verified | `512d8e0b0192a7a9` | present | v1.0.0 |
+| Repo | HEAD | Signature (GitHub) | Signer | MANIFEST sha256 | OTS file | Release |
+|---|---|---|---|---|---|---|
+| [proofchain](https://github.com/alpha0az1omega-sketch/proofchain) | `e5d1ecc` | verified | GitHub web-flow | `d59536823daa38c2` | present | v1.0.0 |
+| [AI-BLINDTEST](https://github.com/alpha0az1omega-sketch/AI-BLINDTEST) | `6b9349e` | verified | GitHub web-flow | `512d8e0b0192a7a9` | present | v1.0.0 |
 
-Ledger entries: **1** · last state change: `2026-12-05T01:11Z` · chain head: `80026f758afeaf2c`
+Ledger entries: **2** · last state change: `2026-12-05T01:20Z` · chain head: `d39856a6101bb38f`
 <!--ATTEST:END-->
 
 Limits: the Action runs on GitHub's infrastructure and its commits are signed by GitHub, not by my GPG key. "Signature" means GitHub's own verification of the latest commit. The ledger proves the order and integrity of observations, not that the observed repositories are correct.
