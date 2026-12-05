@@ -1,74 +1,61 @@
-<div align="center">
+# alpha0az1omega
 
-# `alpha0az1omega`
-### **Zacharie SYLLA** — *Sovereign Systems & Formal Verification Research*
+**Zacharie SYLLA** — Formal verification & verifiable AI research prototypes.
 
-**« AI proposes. Math verifies. »**
+> *AI proposes. Math verifies. This README audits itself.*
 
-**[🌐 Website — alpha0az1omega.com](https://alpha0az1omega.com)** &nbsp;•&nbsp; **[𝕏 — @ALPHA0AZ1OMEGA](https://x.com)** &nbsp;•&nbsp; **[⚖️ License — AGPLv3](https://gnu.org)**
+[Website](https://alpha0az1omega.com) · [X @ALPHA0AZ1OMEGA](https://x.com/ALPHA0AZ1OMEGA) · AGPLv3
 
-</div>
-
----
-
-### 📐 The Axiom (Executable Philosophy)
-
-Probabilistic models hallucinate. Traditional audits miss edge cases. Every system built here operates under a single non-negotiable invariant: **no state transition is valid without a machine-checked proof.**
-
-```lean
--- Core architectural invariant enforced across all repositories
-structure VerifiableExecution (α Ω : Type) where
-  proposal    : α → Ω
-  invariant   : Ω → Prop
-  proof       : ∀ (x : α), invariant (proposal x)
-  fingerprint : String -- SHA-256 + Bitcoin OpenTimestamps (.ots)
-
-theorem zero_trust_required {α Ω : Type} (sys : VerifiableExecution α Ω) (input : α) :
-    sys.invariant (sys.proposal input) :=
-  sys.proof input
-```
-
----
-
-### ⚙️ Deterministic Pipeline Architecture
+## Pipeline
 
 ```mermaid
-graph LR
-    A[Probabilistic Input / TX] -->|Python / Ollama / EVM| B(Candidate State)
-    B -->|Rust / Solidity| C{Runtime Gate}
-    D[Lean 4 Theorem] -->|Zero 'sorry' Proof| C
-    C -->|Valid| E[SHA-256 Ledger]
-    C -->|Violated| F[Immediate Revert]
-    E -->|GPG + Bitcoin .ots| G((Immutable Truth))
-    
-    style C fill:#111,stroke:#00ff88,stroke-width:2px,color:#fff
-    style G fill:#111,stroke:#00aaff,stroke-width:2px,color:#fff
-    style F fill:#220000,stroke:#ff4444,stroke-width:1px,color:#ffaaaa
+flowchart LR
+  A["Probabilistic input<br/>Ollama / EVM tx"] --> B["Candidate state"]
+  B --> G{"Runtime gate<br/>Lean 4 invariant"}
+  L["Lean 4 theorem<br/>compiled, no sorry"] --> G
+  G -- valid --> H["SHA-256 ledger"]
+  H --> T["GPG + Bitcoin OTS"]
+  G -- violated --> R["Immediate revert"]
 ```
 
----
+## Living Attestation
 
-### 🧪 Active Research Prototypes
+This block is rewritten by a GitHub Action (`.github/workflows/attest.yml`). Each state change is appended to `ATTESTATIONS.jsonl`, a hash-chained ledger. Verify it yourself with `python3 scripts/verify_chain.py`.
 
-| System | Paradigm | Architecture & Stack | Cryptographic Guarantee |
-| :--- | :--- | :--- | :--- |
-| **[`proofchain`](https://github.com)** | **Self-Verifying DeFi** | `Lean 4` • `Solidity` • `Python` • `Foundry` | Blocks smart contract execution at runtime if mathematical invariants fail. |
-| **[`AI-BLINDTEST`](https://github.com)** | **Verifiable LLM Arena** | `Rust` • `Lean 4` • `Python` • `Ollama` | Tamper-evident local model evaluation with Rust referees & structural proofs. |
-| **[`alpha0az1omega`](https://github.com)** | **Verifiable Organism** | `Solidity` • `Cryptography` | Autonomous identity & on-chain economic binding under strict determinism. |
+<!--ATTEST:START-->
+_Waiting for the first run of the workflow._
+<!--ATTEST:END-->
 
----
+Limits: the Action runs on GitHub's infrastructure and its commits are signed by GitHub, not by my GPG key. "Signature" means GitHub's own verification of the latest commit. The ledger proves the order and integrity of observations, not that the observed repositories are correct.
 
-### 🔐 Cryptographic Attestation & Verification
+## Claims registry
 
-All commits, manifests, and research artifacts across this account are deterministically signed and anchored in time.
+Every claim comes with a way to prove it wrong.
 
-```text
-AUTHOR       : Zacharie SYLLA <alpha0az1omega@gmail.com>
-GPG KEY      : 27D7 D0E9 8A47 D4A2 7124 CC53 EEC3 D5AE 9D2E 2290
-ANCHORING    : SHA-256 Manifests + OpenTimestamps (Bitcoin Mainnet)
-COPYLEFT     : Strict AGPLv3 (Network use requires full source disclosure)
-```
+| Claim | How to falsify it |
+|---|---|
+| Commits are GPG-signed | `git log --show-signature` on each repository |
+| Manifests are anchored on Bitcoin | `ots verify MANIFEST.json.ots` |
+| Manifest hashes match the files | `python3 scripts/verify_manifest.py` |
+| This ledger was not rewritten | `python3 scripts/verify_chain.py` |
+| Generated Lean theorems compile without `sorry` | `grep -rn sorry lean_proofs/` in proofchain |
 
-<div align="center">
-  <sub><i>"Don't trust the model. Don't trust the auditor. Verify the proof."</i></sub>
-</div>
+## Projects
+
+| Repository | What it is | Stack |
+|---|---|---|
+| [proofchain](https://github.com/alpha0az1omega-sketch/proofchain) | Prototype that detects common DeFi patterns in Solidity, generates Lean 4 invariants, and checks them at runtime on a local Anvil chain. | Lean 4, Solidity, Python, Foundry |
+| [AI-BLINDTEST](https://github.com/alpha0az1omega-sketch/AI-BLINDTEST) | Local LLM arena: Ollama models on structured tasks, each output hashed, checked by a Rust referee, and recorded in a hash-chained ledger. | Rust, Lean 4, Python, Ollama |
+
+## Scope and limits
+
+- Lean 4 proofs cover **structural invariants** (sums, positivity, bounds), not full economic or security correctness.
+- ProofChain has only run on a **local chain**; it is not audited and not meant for real funds.
+- I hold the signing key and run the pipelines myself: attestations show integrity and timing, not independent review.
+
+## Identity
+
+    Author   : Zacharie SYLLA <alpha0az1omega@gmail.com>
+    GPG key  : 27D7 D0E9 8A47 D4A2 7124 CC53 EEC3 D5AE 9D2E 2290
+    Anchoring: SHA-256 manifests + OpenTimestamps (Bitcoin)
+    License  : AGPLv3
