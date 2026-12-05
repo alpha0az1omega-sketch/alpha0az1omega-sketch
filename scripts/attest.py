@@ -18,13 +18,15 @@ def get(path):
 
 
 def check(repo):
-    r = {"repo": repo, "head": "n/a", "sig": "n/a",
+    r = {"repo": repo, "head": "n/a", "sig": "n/a", "signer": "n/a",
          "manifest": "n/a", "ots": "n/a", "release": "n/a"}
     try:
         c = get(f"/repos/{OWNER}/{repo}/commits/HEAD")
         r["head"] = c["sha"][:7]
         v = c["commit"]["verification"]
         r["sig"] = "verified" if v["verified"] else "not verified (" + v["reason"] + ")"
+        cm = c["commit"]["committer"]
+        r["signer"] = "GitHub web-flow" if cm.get("email") == "noreply@github.com" else cm.get("name", "n/a")
     except Exception:
         pass
     try:
@@ -62,11 +64,11 @@ def main():
         lines.append(json.dumps(entry, sort_keys=True, separators=(",", ":")))
         led.write_text("\n".join(lines) + "\n")
         last = entry
-    rows = ["| Repo | HEAD | Signature (GitHub) | MANIFEST sha256 | OTS file | Release |",
-            "|---|---|---|---|---|---|"]
+    rows = ["| Repo | HEAD | Signature (GitHub) | Signer | MANIFEST sha256 | OTS file | Release |",
+            "|---|---|---|---|---|---|---|"]
     for r in last["results"]:
         rows.append(f"| [{r['repo']}](https://github.com/{OWNER}/{r['repo']}) | `{r['head']}` | "
-                    f"{r['sig']} | `{r['manifest']}` | {r['ots']} | {r['release']} |")
+                    f"{r['sig']} | {r['signer']} | `{r['manifest']}` | {r['ots']} | {r['release']} |")
     rows.append("")
     rows.append(f"Ledger entries: **{len(lines)}** · last state change: `{last['time']}` · "
                 f"chain head: `{last['hash'][:16]}`")
