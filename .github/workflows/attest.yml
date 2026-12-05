@@ -18,6 +18,8 @@ jobs:
       - run: pip install opentimestamps-client
       - run: python3 scripts/attest.py
       - run: python3 scripts/verify_chain.py
+      - run: python3 scripts/claims.py
+      - run: python3 scripts/verify_chain.py CLAIMS.jsonl
       - name: Anchor chain head on Bitcoin (OpenTimestamps)
         run: |
           mkdir -p ots

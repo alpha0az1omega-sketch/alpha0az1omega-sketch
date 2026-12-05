@@ -1,0 +1,18 @@
+{
+  "claims": [
+    {
+      "id": "ledger-chain",
+      "domain": "integrity",
+      "statement": "The attestation ledger hash chain is unbroken.",
+      "repo": "self",
+      "cmd": "python3 scripts/verify_chain.py"
+    },
+    {
+      "id": "proofchain-no-sorry",
+      "domain": "mathematics",
+      "statement": "No `sorry` placeholder in proofchain's Lean sources (comments ignored). This does not show that the proofs compile.",
+      "repo": "alpha0az1omega-sketch/proofchain",
+      "cmd": "python3 \"$CLAIMS_HOME/scripts/check_no_sorry.py\" lean_proofs"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import hashlib, json, sys
 
 prev = "0" * 64
 n = 0
-for line in open("ATTESTATIONS.jsonl"):
+for line in open(sys.argv[1] if len(sys.argv) > 1 else "ATTESTATIONS.jsonl"):
     if not line.strip():
         continue
     e = json.loads(line)

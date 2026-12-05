@@ -33,6 +33,14 @@ Ledger entries: **2** · last state change: `2026-12-05T01:20Z` · chain head: `
 
 Limits: the Action runs on GitHub's infrastructure and its commits are signed by GitHub, not by my GPG key. "Signature" means GitHub's own verification of the latest commit. The ledger proves the order and integrity of observations, not that the observed repositories are correct.
 
+## Executable claims
+
+Each row is a command that the Action re-runs every day (see `claims.json`). "reproduced" means the command exited successfully, nothing more: it does not say the underlying work is correct. Results are chained in `CLAIMS.jsonl`; verify with `python3 scripts/verify_chain.py CLAIMS.jsonl`.
+
+<!--CLAIMS:START-->
+_Waiting for the first run._
+<!--CLAIMS:END-->
+
 ## Claims registry
 
 Every claim comes with a way to prove it wrong.
@@ -44,7 +52,7 @@ Every claim comes with a way to prove it wrong.
 | Manifest hashes match the files | `python3 scripts/verify_manifest.py` |
 | This ledger was not rewritten | `python3 scripts/verify_chain.py` |
 | Each ledger head is anchored on Bitcoin | `ots verify ots/<head>.txt.ots` (the `.txt` holds the head hash; see `ots/`) |
-| Generated Lean theorems compile without `sorry` | `grep -rn sorry lean_proofs/` in proofchain |
+| No `sorry` placeholder in proofchain's Lean sources (not a compile check) | `python3 scripts/check_no_sorry.py lean_proofs` inside proofchain |
 
 ## Projects
 
